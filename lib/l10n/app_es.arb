@@ -73,6 +73,126 @@
   "consumoMesSinConsumoTitulo": "Todavía no hay consumo este mes",
   "consumoMesSinConsumoMensaje": "La primera lectura del mes no produce consumo. Registra otra lectura para verlo aquí.",
   "fotoNoDisponible": "La foto ya no está disponible.",
+  "facturacion": "Facturación",
+  "conceptosFacturacion": "Conceptos de facturación",
+  "conceptosVacioTitulo": "Todavía no hay conceptos",
+  "conceptosVacioMensaje": "Agrega los cobros de tu factura para calcularla.",
+  "agregarConcepto": "Agregar concepto",
+  "nuevoConcepto": "Nuevo concepto",
+  "nombreConcepto": "Nombre del concepto",
+  "nombreConceptoAyuda": "Por ejemplo: Consumo, Alumbrado público, Aseo",
+  "nombreConceptoVacioError": "Escribe un nombre para el concepto.",
+  "nombreConceptoDuplicadoError": "Ya tienes un concepto con ese nombre en este servicio.",
+  "baseCalculo": "Base de cálculo",
+  "baseFijo": "Monto fijo",
+  "baseConsumo": "Por consumo",
+  "basePorcentaje": "Porcentaje de otro concepto",
+  "signo": "Signo",
+  "signoSuma": "Suma",
+  "signoResta": "Resta",
+  "valorConcepto": "Valor",
+  "valorAyudaFijo": "Pesos por período",
+  "valorAyudaConsumo": "Pesos por {unidad}",
+  "valorAyudaPorcentaje": "Porcentaje entre 0 y 100",
+  "valorConceptoInvalido": "Escribe un valor válido.",
+  "porcentajeRangoError": "El porcentaje debe estar entre 0 y 100.",
+  "conceptoBase": "Concepto base",
+  "conceptoBaseRequeridoError": "Elige el concepto del que se calcula el porcentaje.",
+  "fechaEfectiva": "Fecha efectiva",
+  "fechaEfectivaCon": "Fecha efectiva: {fecha}",
+  "guardarConcepto": "Guardar concepto",
+  "conceptoInactivo": "Inactivo",
+  "sinValorVigente": "Sin valor vigente",
+  "valorVigenteDesde": "Valor vigente desde {fecha}",
+  "historialValores": "Historial de valores",
+  "agregarValor": "Agregar valor",
+  "nuevoValor": "Nuevo valor",
+  "valorAgregado": "Valor agregado.",
+  "porcentajeDe": "{valor} % de {concepto}",
+  "conceptoFijoDescripcion": "Monto fijo",
+  "conceptoConsumoDescripcion": "Por consumo",
+  "conceptoPorcentajeDescripcion": "Porcentaje",
+  "historialVacio": "Todavía no hay valores registrados.",
+  "agregarValorAyuda": "El valor anterior se conserva en el historial.",
+  "vigente": "Vigente",
+  "fechasCorte": "Fechas de corte",
+  "diaCorte": "Día de corte",
+  "diaCorteAyuda": "Día del mes en que la empresa corta la factura.",
+  "diaCorteInvalido": "Escribe un día entre 1 y 31.",
+  "ajustarFestivos": "Ajustar por festivos colombianos",
+  "ajustarFestivosAyuda": "Si el corte cae en domingo o festivo, se corre al siguiente día hábil.",
+  "proximoCorte": "Próximo corte: {fecha}",
+  "proximosCortes": "Próximos cortes",
+  "corteAjustado": "Ajustado",
+  "guardarConfiguracion": "Guardar configuración",
+  "configuracionGuardada": "Configuración guardada.",
+  "errorGuardarConfiguracion": "No pudimos guardar la configuración.",
+  "calculoFactura": "Cálculo de la factura",
+  "consumoPeriodo": "Consumo del período",
+  "conceptosAplicados": "Conceptos aplicados",
+  "sinConceptosActivos": "No hay conceptos activos",
+  "sinConceptosActivosMensaje": "Agrega conceptos de facturación para calcular la factura.",
+  "faltanValoresAviso": "Faltan valores para algunos conceptos. Complétalos antes de cerrar el período.",
+  "periodoSinLecturasTitulo": "El período no tiene lecturas suficientes",
+  "periodoSinLecturasMensaje": "Registra lecturas del período para poder calcular la factura.",
+  "subtotal": "Subtotal",
+  "total": "Total",
+  "valorFacturado": "Valor facturado por la empresa (opcional)",
+  "valorFacturadoAyuda": "Para comparar con tu cálculo.",
+  "diferencia": "Diferencia",
+  "cerrarPeriodo": "Cerrar período",
+  "cerrarPeriodoTitulo": "¿Cerrar este período?",
+  "cerrarPeriodoMensaje": "El total quedará congelado y no se recalculará. No podrás reabrirlo.",
+  "periodoCerrado": "Período cerrado",
+  "periodoCerradoMensaje": "Este período se congeló el {fecha}. No se recalcula.",
+  "periodoAbierto": "Período abierto",
+  "facturaEstimada": "Factura estimada",
+  "sinValorFacturado": "Sin valor facturado",
+  "valorFacturadoGuardado": "Valor facturado guardado.",
+  "guardarValorFacturado": "Guardar valor facturado",
+  "conceptoSinValorAviso": "El concepto “{nombre}” no tiene valor vigente para la fecha de corte.",
+  "conceptoBaseInvalidoAviso": "El concepto “{nombre}” tiene un concepto base no disponible.",
+  "conceptoCicloAviso": "El concepto “{nombre}” tiene una referencia circular.",
+  "conceptoPorcentajeInvalidoAviso": "El concepto “{nombre}” tiene un porcentaje fuera de rango.",
+  "cerrarPeriodoExito": "Período cerrado.",
+  "errorCerrarPeriodo": "No pudimos cerrar el período.",
+  "fechaCorteFactura": "Fecha de corte: {fecha}",
+  "totalFactura": "Total de la factura",
+  "comparacionFactura": "Comparación con la factura",
+  "facturado": "Facturado",
+  "calculo": "Cálculo",
+  "compartirProtesta": "Compartir como protesta",
+  "vistaPreviaEvidencia": "Vista previa de la evidencia",
+  "compartir": "Compartir",
+  "evidenciaServicio": "Servicio",
+  "evidenciaContrato": "Contrato",
+  "evidenciaPeriodo": "Período",
+  "evidenciaLecturas": "Lecturas",
+  "evidenciaConsumo": "Consumo",
+  "evidenciaFactura": "Factura estimada",
+  "evidenciaComparacion": "Comparación con el mes anterior",
+  "sinContrato": "Sin contrato",
+  "errorCompartir": "No pudimos abrir el menú de compartir.",
+  "compartirTextoEncabezado": "Mi Consumo — Evidencia de {servicio}",
+  "compartirTextoContrato": "Contrato: {contrato}",
+  "compartirTextoPeriodo": "Período: {periodo}",
+  "compartirTextoConsumo": "Consumo: {valor} {unidad}",
+  "compartirTextoFactura": "Factura estimada: {valor}",
+  "compartirTextoLector": "Lecturas:",
+  "compartirTextoLectura": "• {fecha}: {valor} {unidad}",
+  "compartirTextoComparacion": "Comparación con el mes anterior: {valor}",
+  "compartirTextoPie": "Evidencia registrada en Mi Consumo. Los datos no se subieron a Internet.",
+  "compartirAviso": "Se compartirá solo cuando pulses el botón.",
+  "sinLecturasCompartirTitulo": "No hay lecturas para compartir",
+  "sinLecturasCompartirMensaje": "Registra lecturas del período para crear la evidencia.",
+  "evidenciaSinFactura": "Sin factura calculada",
+  "cargarDatosEjemplo": "Cargar datos de ejemplo",
+  "datosEjemploConfirmacionTitulo": "¿Cargar datos de ejemplo?",
+  "datosEjemploConfirmacionMensaje": "Se agregarán Luz, Agua, Gas y Gas pipeta con lecturas de noviembre de 2026. No se borrará nada de lo que ya tengas.",
+  "cargar": "Cargar",
+  "datosEjemploGuardados": "Datos de ejemplo cargados.",
+  "datosEjemploError": "No pudimos cargar los datos de ejemplo.",
+  "modulosFacturacion": "Facturación",
   "consumoUnDia": "{valor} {unidad}",
   "consumoVariosDias": "{dias} días · {valor} {unidad}",
   "chartTooltip": "{fecha}: {valor} {unidad}",
@@ -112,6 +232,100 @@
   "@consumoUnaLecturaMensaje": {
     "placeholders": {
       "unidad": {"type": "String"}
+    }
+  },
+  "@valorAyudaConsumo": {
+    "placeholders": {
+      "unidad": {"type": "String"}
+    }
+  },
+  "@fechaEfectivaCon": {
+    "placeholders": {
+      "fecha": {"type": "String"}
+    }
+  },
+  "@valorVigenteDesde": {
+    "placeholders": {
+      "fecha": {"type": "String"}
+    }
+  },
+  "@porcentajeDe": {
+    "placeholders": {
+      "valor": {"type": "String"},
+      "concepto": {"type": "String"}
+    }
+  },
+  "@proximoCorte": {
+    "placeholders": {
+      "fecha": {"type": "String"}
+    }
+  },
+  "@periodoCerradoMensaje": {
+    "placeholders": {
+      "fecha": {"type": "String"}
+    }
+  },
+  "@conceptoSinValorAviso": {
+    "placeholders": {
+      "nombre": {"type": "String"}
+    }
+  },
+  "@conceptoBaseInvalidoAviso": {
+    "placeholders": {
+      "nombre": {"type": "String"}
+    }
+  },
+  "@conceptoCicloAviso": {
+    "placeholders": {
+      "nombre": {"type": "String"}
+    }
+  },
+  "@conceptoPorcentajeInvalidoAviso": {
+    "placeholders": {
+      "nombre": {"type": "String"}
+    }
+  },
+  "@fechaCorteFactura": {
+    "placeholders": {
+      "fecha": {"type": "String"}
+    }
+  },
+  "@compartirTextoEncabezado": {
+    "placeholders": {
+      "servicio": {"type": "String"}
+    }
+  },
+  "@compartirTextoContrato": {
+    "placeholders": {
+      "contrato": {"type": "String"}
+    }
+  },
+  "@compartirTextoPeriodo": {
+    "placeholders": {
+      "periodo": {"type": "String"}
+    }
+  },
+  "@compartirTextoConsumo": {
+    "placeholders": {
+      "valor": {"type": "String"},
+      "unidad": {"type": "String"}
+    }
+  },
+  "@compartirTextoFactura": {
+    "placeholders": {
+      "valor": {"type": "String"}
+    }
+  },
+  "@compartirTextoLectura": {
+    "placeholders": {
+      "fecha": {"type": "String"},
+      "valor": {"type": "String"},
+      "unidad": {"type": "String"}
+    }
+  },
+  "@compartirTextoComparacion": {
+    "placeholders": {
+      "valor": {"type": "String"}
     }
   }
 }

@@ -1,6 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/facturacion/presentation/view/compartir_page.dart';
+import '../../features/facturacion/presentation/view/concepto_detalle_page.dart';
+import '../../features/facturacion/presentation/view/concepto_form_page.dart';
+import '../../features/facturacion/presentation/view/conceptos_page.dart';
+import '../../features/facturacion/presentation/view/configuracion_corte_page.dart';
+import '../../features/facturacion/presentation/view/factura_page.dart';
 import '../../features/mediciones/presentation/view/consumo_page.dart';
 import '../../features/mediciones/presentation/view/foto_viewer_page.dart';
 import '../../features/mediciones/presentation/view/mediciones_page.dart';
@@ -38,6 +44,44 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/servicios/:id/consumo',
         builder: (context, state) => ConsumoPage(
+          servicioId: int.tryParse(state.pathParameters['id'] ?? '') ?? 0,
+        ),
+      ),
+      GoRoute(
+        path: '/servicios/:id/conceptos',
+        builder: (context, state) => ConceptosPage(
+          servicioId: int.tryParse(state.pathParameters['id'] ?? '') ?? 0,
+        ),
+      ),
+      GoRoute(
+        path: '/servicios/:id/conceptos/nuevo',
+        builder: (context, state) => ConceptoFormPage(
+          servicioId: int.tryParse(state.pathParameters['id'] ?? '') ?? 0,
+        ),
+      ),
+      GoRoute(
+        path: '/servicios/:id/conceptos/:conceptoId',
+        builder: (context, state) => ConceptoDetallePage(
+          servicioId: int.tryParse(state.pathParameters['id'] ?? '') ?? 0,
+          conceptoId:
+              int.tryParse(state.pathParameters['conceptoId'] ?? '') ?? 0,
+        ),
+      ),
+      GoRoute(
+        path: '/servicios/:id/cortes',
+        builder: (context, state) => ConfiguracionCortePage(
+          servicioId: int.tryParse(state.pathParameters['id'] ?? '') ?? 0,
+        ),
+      ),
+      GoRoute(
+        path: '/servicios/:id/factura',
+        builder: (context, state) => FacturaPage(
+          servicioId: int.tryParse(state.pathParameters['id'] ?? '') ?? 0,
+        ),
+      ),
+      GoRoute(
+        path: '/servicios/:id/compartir',
+        builder: (context, state) => CompartirPage(
           servicioId: int.tryParse(state.pathParameters['id'] ?? '') ?? 0,
         ),
       ),

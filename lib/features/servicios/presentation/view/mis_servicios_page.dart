@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../app/demo/demo_seeder.dart';
 import '../../../../app/di/providers.dart';
 import '../../../../core/ui/widgets/comunes.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -27,13 +28,7 @@ class MisServiciosPage extends ConsumerWidget {
             EstadoError(onReintentar: () => ref.invalidate(serviciosProvider)),
         data: (lista) {
           if (lista.isEmpty) {
-            return EstadoVacio(
-              icono: Icons.home_outlined,
-              titulo: l10n.serviciosVacioTitulo,
-              mensaje: l10n.serviciosVacioMensaje,
-              accionTexto: l10n.registrarElPrimero,
-              onAccion: () => context.push('/servicios/nuevo'),
-            );
+            return const _EstadoVacioServicios();
           }
           return ContenidoPage(
             child: ListView.separated(
@@ -54,6 +49,68 @@ class MisServiciosPage extends ConsumerWidget {
             )
           : null,
     );
+  }
+}
+
+class _EstadoVacioServicios extends ConsumerStatefulWidget {
+  const _EstadoVacioServicios();
+
+  @override
+  ConsumerState<_EstadoVacioServicios> createState() =>
+      _EstadoVacioServiciosState();
+}
+
+class _EstadoVacioServiciosState extends ConsumerState<_EstadoVacioServicios> {
+  bool _cargando = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return EstadoVacio(
+      icono: Icons.home_outlined,
+      titulo: l10n.serviciosVacioTitulo,
+      mensaje: l10n.serviciosVacioMensaje,
+      accionTexto: l10n.registrarElPrimero,
+      onAccion: () => context.push('/servicios/nuevo'),
+      accionSecundariaTexto: l10n.cargarDatosEjemplo,
+      onAccionSecundaria: _cargando ? null : _cargarDemo,
+    );
+  }
+
+  Future<void> _cargarDemo() async {
+    final l10n = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final confirmar = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        icon: const Icon(Icons.auto_awesome_outlined),
+        title: Text(l10n.datosEjemploConfirmacionTitulo),
+        content: Text(l10n.datosEjemploConfirmacionMensaje),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: Text(l10n.cancelar),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(l10n.cargar),
+          ),
+        ],
+      ),
+    );
+    if (confirmar != true || !mounted) return;
+
+    setState(() => _cargando = true);
+    try {
+      await ref.read(demoSeederProvider).cargar();
+      messenger.showSnackBar(
+        SnackBar(content: Text(l10n.datosEjemploGuardados)),
+      );
+    } catch (_) {
+      messenger.showSnackBar(SnackBar(content: Text(l10n.datosEjemploError)));
+    } finally {
+      if (mounted) setState(() => _cargando = false);
+    }
   }
 }
 

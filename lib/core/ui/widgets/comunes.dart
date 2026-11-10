@@ -83,6 +83,8 @@ class EstadoVacio extends StatelessWidget {
     required this.mensaje,
     this.accionTexto,
     this.onAccion,
+    this.accionSecundariaTexto,
+    this.onAccionSecundaria,
   });
 
   final IconData icono;
@@ -90,6 +92,8 @@ class EstadoVacio extends StatelessWidget {
   final String mensaje;
   final String? accionTexto;
   final VoidCallback? onAccion;
+  final String? accionSecundariaTexto;
+  final VoidCallback? onAccionSecundaria;
 
   @override
   Widget build(BuildContext context) {
@@ -117,6 +121,14 @@ class EstadoVacio extends StatelessWidget {
             if (accionTexto != null && onAccion != null) ...[
               const SizedBox(height: 24),
               FilledButton(onPressed: onAccion, child: Text(accionTexto!)),
+            ],
+            if (accionSecundariaTexto != null &&
+                onAccionSecundaria != null) ...[
+              const SizedBox(height: 8),
+              TextButton(
+                onPressed: onAccionSecundaria,
+                child: Text(accionSecundariaTexto!),
+              ),
             ],
           ],
         ),

@@ -532,6 +532,726 @@ abstract class AppLocalizations {
   /// **'La foto ya no está disponible.'**
   String get fotoNoDisponible;
 
+  /// No description provided for @facturacion.
+  ///
+  /// In es, this message translates to:
+  /// **'Facturación'**
+  String get facturacion;
+
+  /// No description provided for @conceptosFacturacion.
+  ///
+  /// In es, this message translates to:
+  /// **'Conceptos de facturación'**
+  String get conceptosFacturacion;
+
+  /// No description provided for @conceptosVacioTitulo.
+  ///
+  /// In es, this message translates to:
+  /// **'Todavía no hay conceptos'**
+  String get conceptosVacioTitulo;
+
+  /// No description provided for @conceptosVacioMensaje.
+  ///
+  /// In es, this message translates to:
+  /// **'Agrega los cobros de tu factura para calcularla.'**
+  String get conceptosVacioMensaje;
+
+  /// No description provided for @agregarConcepto.
+  ///
+  /// In es, this message translates to:
+  /// **'Agregar concepto'**
+  String get agregarConcepto;
+
+  /// No description provided for @nuevoConcepto.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuevo concepto'**
+  String get nuevoConcepto;
+
+  /// No description provided for @nombreConcepto.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre del concepto'**
+  String get nombreConcepto;
+
+  /// No description provided for @nombreConceptoAyuda.
+  ///
+  /// In es, this message translates to:
+  /// **'Por ejemplo: Consumo, Alumbrado público, Aseo'**
+  String get nombreConceptoAyuda;
+
+  /// No description provided for @nombreConceptoVacioError.
+  ///
+  /// In es, this message translates to:
+  /// **'Escribe un nombre para el concepto.'**
+  String get nombreConceptoVacioError;
+
+  /// No description provided for @nombreConceptoDuplicadoError.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya tienes un concepto con ese nombre en este servicio.'**
+  String get nombreConceptoDuplicadoError;
+
+  /// No description provided for @baseCalculo.
+  ///
+  /// In es, this message translates to:
+  /// **'Base de cálculo'**
+  String get baseCalculo;
+
+  /// No description provided for @baseFijo.
+  ///
+  /// In es, this message translates to:
+  /// **'Monto fijo'**
+  String get baseFijo;
+
+  /// No description provided for @baseConsumo.
+  ///
+  /// In es, this message translates to:
+  /// **'Por consumo'**
+  String get baseConsumo;
+
+  /// No description provided for @basePorcentaje.
+  ///
+  /// In es, this message translates to:
+  /// **'Porcentaje de otro concepto'**
+  String get basePorcentaje;
+
+  /// No description provided for @signo.
+  ///
+  /// In es, this message translates to:
+  /// **'Signo'**
+  String get signo;
+
+  /// No description provided for @signoSuma.
+  ///
+  /// In es, this message translates to:
+  /// **'Suma'**
+  String get signoSuma;
+
+  /// No description provided for @signoResta.
+  ///
+  /// In es, this message translates to:
+  /// **'Resta'**
+  String get signoResta;
+
+  /// No description provided for @valorConcepto.
+  ///
+  /// In es, this message translates to:
+  /// **'Valor'**
+  String get valorConcepto;
+
+  /// No description provided for @valorAyudaFijo.
+  ///
+  /// In es, this message translates to:
+  /// **'Pesos por período'**
+  String get valorAyudaFijo;
+
+  /// No description provided for @valorAyudaConsumo.
+  ///
+  /// In es, this message translates to:
+  /// **'Pesos por {unidad}'**
+  String valorAyudaConsumo(String unidad);
+
+  /// No description provided for @valorAyudaPorcentaje.
+  ///
+  /// In es, this message translates to:
+  /// **'Porcentaje entre 0 y 100'**
+  String get valorAyudaPorcentaje;
+
+  /// No description provided for @valorConceptoInvalido.
+  ///
+  /// In es, this message translates to:
+  /// **'Escribe un valor válido.'**
+  String get valorConceptoInvalido;
+
+  /// No description provided for @porcentajeRangoError.
+  ///
+  /// In es, this message translates to:
+  /// **'El porcentaje debe estar entre 0 y 100.'**
+  String get porcentajeRangoError;
+
+  /// No description provided for @conceptoBase.
+  ///
+  /// In es, this message translates to:
+  /// **'Concepto base'**
+  String get conceptoBase;
+
+  /// No description provided for @conceptoBaseRequeridoError.
+  ///
+  /// In es, this message translates to:
+  /// **'Elige el concepto del que se calcula el porcentaje.'**
+  String get conceptoBaseRequeridoError;
+
+  /// No description provided for @fechaEfectiva.
+  ///
+  /// In es, this message translates to:
+  /// **'Fecha efectiva'**
+  String get fechaEfectiva;
+
+  /// No description provided for @fechaEfectivaCon.
+  ///
+  /// In es, this message translates to:
+  /// **'Fecha efectiva: {fecha}'**
+  String fechaEfectivaCon(String fecha);
+
+  /// No description provided for @guardarConcepto.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar concepto'**
+  String get guardarConcepto;
+
+  /// No description provided for @conceptoInactivo.
+  ///
+  /// In es, this message translates to:
+  /// **'Inactivo'**
+  String get conceptoInactivo;
+
+  /// No description provided for @sinValorVigente.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin valor vigente'**
+  String get sinValorVigente;
+
+  /// No description provided for @valorVigenteDesde.
+  ///
+  /// In es, this message translates to:
+  /// **'Valor vigente desde {fecha}'**
+  String valorVigenteDesde(String fecha);
+
+  /// No description provided for @historialValores.
+  ///
+  /// In es, this message translates to:
+  /// **'Historial de valores'**
+  String get historialValores;
+
+  /// No description provided for @agregarValor.
+  ///
+  /// In es, this message translates to:
+  /// **'Agregar valor'**
+  String get agregarValor;
+
+  /// No description provided for @nuevoValor.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuevo valor'**
+  String get nuevoValor;
+
+  /// No description provided for @valorAgregado.
+  ///
+  /// In es, this message translates to:
+  /// **'Valor agregado.'**
+  String get valorAgregado;
+
+  /// No description provided for @porcentajeDe.
+  ///
+  /// In es, this message translates to:
+  /// **'{valor} % de {concepto}'**
+  String porcentajeDe(String valor, String concepto);
+
+  /// No description provided for @conceptoFijoDescripcion.
+  ///
+  /// In es, this message translates to:
+  /// **'Monto fijo'**
+  String get conceptoFijoDescripcion;
+
+  /// No description provided for @conceptoConsumoDescripcion.
+  ///
+  /// In es, this message translates to:
+  /// **'Por consumo'**
+  String get conceptoConsumoDescripcion;
+
+  /// No description provided for @conceptoPorcentajeDescripcion.
+  ///
+  /// In es, this message translates to:
+  /// **'Porcentaje'**
+  String get conceptoPorcentajeDescripcion;
+
+  /// No description provided for @historialVacio.
+  ///
+  /// In es, this message translates to:
+  /// **'Todavía no hay valores registrados.'**
+  String get historialVacio;
+
+  /// No description provided for @agregarValorAyuda.
+  ///
+  /// In es, this message translates to:
+  /// **'El valor anterior se conserva en el historial.'**
+  String get agregarValorAyuda;
+
+  /// No description provided for @vigente.
+  ///
+  /// In es, this message translates to:
+  /// **'Vigente'**
+  String get vigente;
+
+  /// No description provided for @fechasCorte.
+  ///
+  /// In es, this message translates to:
+  /// **'Fechas de corte'**
+  String get fechasCorte;
+
+  /// No description provided for @diaCorte.
+  ///
+  /// In es, this message translates to:
+  /// **'Día de corte'**
+  String get diaCorte;
+
+  /// No description provided for @diaCorteAyuda.
+  ///
+  /// In es, this message translates to:
+  /// **'Día del mes en que la empresa corta la factura.'**
+  String get diaCorteAyuda;
+
+  /// No description provided for @diaCorteInvalido.
+  ///
+  /// In es, this message translates to:
+  /// **'Escribe un día entre 1 y 31.'**
+  String get diaCorteInvalido;
+
+  /// No description provided for @ajustarFestivos.
+  ///
+  /// In es, this message translates to:
+  /// **'Ajustar por festivos colombianos'**
+  String get ajustarFestivos;
+
+  /// No description provided for @ajustarFestivosAyuda.
+  ///
+  /// In es, this message translates to:
+  /// **'Si el corte cae en domingo o festivo, se corre al siguiente día hábil.'**
+  String get ajustarFestivosAyuda;
+
+  /// No description provided for @proximoCorte.
+  ///
+  /// In es, this message translates to:
+  /// **'Próximo corte: {fecha}'**
+  String proximoCorte(String fecha);
+
+  /// No description provided for @proximosCortes.
+  ///
+  /// In es, this message translates to:
+  /// **'Próximos cortes'**
+  String get proximosCortes;
+
+  /// No description provided for @corteAjustado.
+  ///
+  /// In es, this message translates to:
+  /// **'Ajustado'**
+  String get corteAjustado;
+
+  /// No description provided for @guardarConfiguracion.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar configuración'**
+  String get guardarConfiguracion;
+
+  /// No description provided for @configuracionGuardada.
+  ///
+  /// In es, this message translates to:
+  /// **'Configuración guardada.'**
+  String get configuracionGuardada;
+
+  /// No description provided for @errorGuardarConfiguracion.
+  ///
+  /// In es, this message translates to:
+  /// **'No pudimos guardar la configuración.'**
+  String get errorGuardarConfiguracion;
+
+  /// No description provided for @calculoFactura.
+  ///
+  /// In es, this message translates to:
+  /// **'Cálculo de la factura'**
+  String get calculoFactura;
+
+  /// No description provided for @consumoPeriodo.
+  ///
+  /// In es, this message translates to:
+  /// **'Consumo del período'**
+  String get consumoPeriodo;
+
+  /// No description provided for @conceptosAplicados.
+  ///
+  /// In es, this message translates to:
+  /// **'Conceptos aplicados'**
+  String get conceptosAplicados;
+
+  /// No description provided for @sinConceptosActivos.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay conceptos activos'**
+  String get sinConceptosActivos;
+
+  /// No description provided for @sinConceptosActivosMensaje.
+  ///
+  /// In es, this message translates to:
+  /// **'Agrega conceptos de facturación para calcular la factura.'**
+  String get sinConceptosActivosMensaje;
+
+  /// No description provided for @faltanValoresAviso.
+  ///
+  /// In es, this message translates to:
+  /// **'Faltan valores para algunos conceptos. Complétalos antes de cerrar el período.'**
+  String get faltanValoresAviso;
+
+  /// No description provided for @periodoSinLecturasTitulo.
+  ///
+  /// In es, this message translates to:
+  /// **'El período no tiene lecturas suficientes'**
+  String get periodoSinLecturasTitulo;
+
+  /// No description provided for @periodoSinLecturasMensaje.
+  ///
+  /// In es, this message translates to:
+  /// **'Registra lecturas del período para poder calcular la factura.'**
+  String get periodoSinLecturasMensaje;
+
+  /// No description provided for @subtotal.
+  ///
+  /// In es, this message translates to:
+  /// **'Subtotal'**
+  String get subtotal;
+
+  /// No description provided for @total.
+  ///
+  /// In es, this message translates to:
+  /// **'Total'**
+  String get total;
+
+  /// No description provided for @valorFacturado.
+  ///
+  /// In es, this message translates to:
+  /// **'Valor facturado por la empresa (opcional)'**
+  String get valorFacturado;
+
+  /// No description provided for @valorFacturadoAyuda.
+  ///
+  /// In es, this message translates to:
+  /// **'Para comparar con tu cálculo.'**
+  String get valorFacturadoAyuda;
+
+  /// No description provided for @diferencia.
+  ///
+  /// In es, this message translates to:
+  /// **'Diferencia'**
+  String get diferencia;
+
+  /// No description provided for @cerrarPeriodo.
+  ///
+  /// In es, this message translates to:
+  /// **'Cerrar período'**
+  String get cerrarPeriodo;
+
+  /// No description provided for @cerrarPeriodoTitulo.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Cerrar este período?'**
+  String get cerrarPeriodoTitulo;
+
+  /// No description provided for @cerrarPeriodoMensaje.
+  ///
+  /// In es, this message translates to:
+  /// **'El total quedará congelado y no se recalculará. No podrás reabrirlo.'**
+  String get cerrarPeriodoMensaje;
+
+  /// No description provided for @periodoCerrado.
+  ///
+  /// In es, this message translates to:
+  /// **'Período cerrado'**
+  String get periodoCerrado;
+
+  /// No description provided for @periodoCerradoMensaje.
+  ///
+  /// In es, this message translates to:
+  /// **'Este período se congeló el {fecha}. No se recalcula.'**
+  String periodoCerradoMensaje(String fecha);
+
+  /// No description provided for @periodoAbierto.
+  ///
+  /// In es, this message translates to:
+  /// **'Período abierto'**
+  String get periodoAbierto;
+
+  /// No description provided for @facturaEstimada.
+  ///
+  /// In es, this message translates to:
+  /// **'Factura estimada'**
+  String get facturaEstimada;
+
+  /// No description provided for @sinValorFacturado.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin valor facturado'**
+  String get sinValorFacturado;
+
+  /// No description provided for @valorFacturadoGuardado.
+  ///
+  /// In es, this message translates to:
+  /// **'Valor facturado guardado.'**
+  String get valorFacturadoGuardado;
+
+  /// No description provided for @guardarValorFacturado.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar valor facturado'**
+  String get guardarValorFacturado;
+
+  /// No description provided for @conceptoSinValorAviso.
+  ///
+  /// In es, this message translates to:
+  /// **'El concepto “{nombre}” no tiene valor vigente para la fecha de corte.'**
+  String conceptoSinValorAviso(String nombre);
+
+  /// No description provided for @conceptoBaseInvalidoAviso.
+  ///
+  /// In es, this message translates to:
+  /// **'El concepto “{nombre}” tiene un concepto base no disponible.'**
+  String conceptoBaseInvalidoAviso(String nombre);
+
+  /// No description provided for @conceptoCicloAviso.
+  ///
+  /// In es, this message translates to:
+  /// **'El concepto “{nombre}” tiene una referencia circular.'**
+  String conceptoCicloAviso(String nombre);
+
+  /// No description provided for @conceptoPorcentajeInvalidoAviso.
+  ///
+  /// In es, this message translates to:
+  /// **'El concepto “{nombre}” tiene un porcentaje fuera de rango.'**
+  String conceptoPorcentajeInvalidoAviso(String nombre);
+
+  /// No description provided for @cerrarPeriodoExito.
+  ///
+  /// In es, this message translates to:
+  /// **'Período cerrado.'**
+  String get cerrarPeriodoExito;
+
+  /// No description provided for @errorCerrarPeriodo.
+  ///
+  /// In es, this message translates to:
+  /// **'No pudimos cerrar el período.'**
+  String get errorCerrarPeriodo;
+
+  /// No description provided for @fechaCorteFactura.
+  ///
+  /// In es, this message translates to:
+  /// **'Fecha de corte: {fecha}'**
+  String fechaCorteFactura(String fecha);
+
+  /// No description provided for @totalFactura.
+  ///
+  /// In es, this message translates to:
+  /// **'Total de la factura'**
+  String get totalFactura;
+
+  /// No description provided for @comparacionFactura.
+  ///
+  /// In es, this message translates to:
+  /// **'Comparación con la factura'**
+  String get comparacionFactura;
+
+  /// No description provided for @facturado.
+  ///
+  /// In es, this message translates to:
+  /// **'Facturado'**
+  String get facturado;
+
+  /// No description provided for @calculo.
+  ///
+  /// In es, this message translates to:
+  /// **'Cálculo'**
+  String get calculo;
+
+  /// No description provided for @compartirProtesta.
+  ///
+  /// In es, this message translates to:
+  /// **'Compartir como protesta'**
+  String get compartirProtesta;
+
+  /// No description provided for @vistaPreviaEvidencia.
+  ///
+  /// In es, this message translates to:
+  /// **'Vista previa de la evidencia'**
+  String get vistaPreviaEvidencia;
+
+  /// No description provided for @compartir.
+  ///
+  /// In es, this message translates to:
+  /// **'Compartir'**
+  String get compartir;
+
+  /// No description provided for @evidenciaServicio.
+  ///
+  /// In es, this message translates to:
+  /// **'Servicio'**
+  String get evidenciaServicio;
+
+  /// No description provided for @evidenciaContrato.
+  ///
+  /// In es, this message translates to:
+  /// **'Contrato'**
+  String get evidenciaContrato;
+
+  /// No description provided for @evidenciaPeriodo.
+  ///
+  /// In es, this message translates to:
+  /// **'Período'**
+  String get evidenciaPeriodo;
+
+  /// No description provided for @evidenciaLecturas.
+  ///
+  /// In es, this message translates to:
+  /// **'Lecturas'**
+  String get evidenciaLecturas;
+
+  /// No description provided for @evidenciaConsumo.
+  ///
+  /// In es, this message translates to:
+  /// **'Consumo'**
+  String get evidenciaConsumo;
+
+  /// No description provided for @evidenciaFactura.
+  ///
+  /// In es, this message translates to:
+  /// **'Factura estimada'**
+  String get evidenciaFactura;
+
+  /// No description provided for @evidenciaComparacion.
+  ///
+  /// In es, this message translates to:
+  /// **'Comparación con el mes anterior'**
+  String get evidenciaComparacion;
+
+  /// No description provided for @sinContrato.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin contrato'**
+  String get sinContrato;
+
+  /// No description provided for @errorCompartir.
+  ///
+  /// In es, this message translates to:
+  /// **'No pudimos abrir el menú de compartir.'**
+  String get errorCompartir;
+
+  /// No description provided for @compartirTextoEncabezado.
+  ///
+  /// In es, this message translates to:
+  /// **'Mi Consumo — Evidencia de {servicio}'**
+  String compartirTextoEncabezado(String servicio);
+
+  /// No description provided for @compartirTextoContrato.
+  ///
+  /// In es, this message translates to:
+  /// **'Contrato: {contrato}'**
+  String compartirTextoContrato(String contrato);
+
+  /// No description provided for @compartirTextoPeriodo.
+  ///
+  /// In es, this message translates to:
+  /// **'Período: {periodo}'**
+  String compartirTextoPeriodo(String periodo);
+
+  /// No description provided for @compartirTextoConsumo.
+  ///
+  /// In es, this message translates to:
+  /// **'Consumo: {valor} {unidad}'**
+  String compartirTextoConsumo(String valor, String unidad);
+
+  /// No description provided for @compartirTextoFactura.
+  ///
+  /// In es, this message translates to:
+  /// **'Factura estimada: {valor}'**
+  String compartirTextoFactura(String valor);
+
+  /// No description provided for @compartirTextoLector.
+  ///
+  /// In es, this message translates to:
+  /// **'Lecturas:'**
+  String get compartirTextoLector;
+
+  /// No description provided for @compartirTextoLectura.
+  ///
+  /// In es, this message translates to:
+  /// **'• {fecha}: {valor} {unidad}'**
+  String compartirTextoLectura(String fecha, String valor, String unidad);
+
+  /// No description provided for @compartirTextoComparacion.
+  ///
+  /// In es, this message translates to:
+  /// **'Comparación con el mes anterior: {valor}'**
+  String compartirTextoComparacion(String valor);
+
+  /// No description provided for @compartirTextoPie.
+  ///
+  /// In es, this message translates to:
+  /// **'Evidencia registrada en Mi Consumo. Los datos no se subieron a Internet.'**
+  String get compartirTextoPie;
+
+  /// No description provided for @compartirAviso.
+  ///
+  /// In es, this message translates to:
+  /// **'Se compartirá solo cuando pulses el botón.'**
+  String get compartirAviso;
+
+  /// No description provided for @sinLecturasCompartirTitulo.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay lecturas para compartir'**
+  String get sinLecturasCompartirTitulo;
+
+  /// No description provided for @sinLecturasCompartirMensaje.
+  ///
+  /// In es, this message translates to:
+  /// **'Registra lecturas del período para crear la evidencia.'**
+  String get sinLecturasCompartirMensaje;
+
+  /// No description provided for @evidenciaSinFactura.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin factura calculada'**
+  String get evidenciaSinFactura;
+
+  /// No description provided for @cargarDatosEjemplo.
+  ///
+  /// In es, this message translates to:
+  /// **'Cargar datos de ejemplo'**
+  String get cargarDatosEjemplo;
+
+  /// No description provided for @datosEjemploConfirmacionTitulo.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Cargar datos de ejemplo?'**
+  String get datosEjemploConfirmacionTitulo;
+
+  /// No description provided for @datosEjemploConfirmacionMensaje.
+  ///
+  /// In es, this message translates to:
+  /// **'Se agregarán Luz, Agua, Gas y Gas pipeta con lecturas de noviembre de 2026. No se borrará nada de lo que ya tengas.'**
+  String get datosEjemploConfirmacionMensaje;
+
+  /// No description provided for @cargar.
+  ///
+  /// In es, this message translates to:
+  /// **'Cargar'**
+  String get cargar;
+
+  /// No description provided for @datosEjemploGuardados.
+  ///
+  /// In es, this message translates to:
+  /// **'Datos de ejemplo cargados.'**
+  String get datosEjemploGuardados;
+
+  /// No description provided for @datosEjemploError.
+  ///
+  /// In es, this message translates to:
+  /// **'No pudimos cargar los datos de ejemplo.'**
+  String get datosEjemploError;
+
+  /// No description provided for @modulosFacturacion.
+  ///
+  /// In es, this message translates to:
+  /// **'Facturación'**
+  String get modulosFacturacion;
+
   /// No description provided for @consumoUnDia.
   ///
   /// In es, this message translates to:

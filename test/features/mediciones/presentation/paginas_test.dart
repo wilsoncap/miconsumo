@@ -44,6 +44,25 @@ void main() {
     expect(find.text('Guardar'), findsOneWidget);
   });
 
+  testWidgets('el detalle del servicio muestra los accesos de facturación', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      conRepositorios(page: const ServicioFormPage(servicioId: 1)),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Editar servicio'), findsOneWidget);
+    await tester.drag(find.byType(ListView), const Offset(0, -600));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Facturación'), findsOneWidget);
+    expect(find.text('Conceptos de facturación'), findsOneWidget);
+    expect(find.text('Fechas de corte'), findsOneWidget);
+    expect(find.text('Cálculo de la factura'), findsOneWidget);
+    expect(find.text('Compartir como protesta'), findsOneWidget);
+  });
+
   testWidgets('la pantalla de registro muestra fecha, lectura y foto', (
     tester,
   ) async {

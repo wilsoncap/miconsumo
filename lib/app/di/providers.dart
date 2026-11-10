@@ -1,5 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../features/facturacion/data/facturacion_repository_drift.dart';
+import '../../features/facturacion/domain/facturacion_repository.dart';
 import '../../features/mediciones/data/lectura_repository_drift.dart';
 import '../../features/mediciones/data/photo_storage.dart';
 import '../../features/mediciones/domain/lectura_repository.dart';
@@ -18,6 +20,10 @@ final servicioRepositoryProvider = Provider<ServicioRepository>(
 
 final lecturaRepositoryProvider = Provider<LecturaRepository>(
   (ref) => LecturaRepositoryDrift(ref.watch(appDatabaseProvider)),
+);
+
+final facturacionRepositoryProvider = Provider<FacturacionRepository>(
+  (ref) => FacturacionRepositoryDrift(ref.watch(appDatabaseProvider)),
 );
 
 final photoStorageProvider = Provider<PhotoStorage>(

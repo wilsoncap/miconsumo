@@ -170,6 +170,53 @@ class _FormularioState extends ConsumerState<_Formulario> {
                   ?.copyWith(color: colores.error),
             ),
           ],
+          if (data.esEdicion) ...[
+            const SizedBox(height: 32),
+            Text(
+              l10n.modulosFacturacion,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+            const SizedBox(height: 8),
+            Card(
+              child: Column(
+                children: [
+                  ListTile(
+                    leading: const Icon(Icons.receipt_long_outlined),
+                    title: Text(l10n.conceptosFacturacion),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => context.push(
+                      '/servicios/${widget.servicioId}/conceptos',
+                    ),
+                  ),
+                  const Divider(height: 1),
+                  ListTile(
+                    leading: const Icon(Icons.event_outlined),
+                    title: Text(l10n.fechasCorte),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () =>
+                        context.push('/servicios/${widget.servicioId}/cortes'),
+                  ),
+                  const Divider(height: 1),
+                  ListTile(
+                    leading: const Icon(Icons.calculate_outlined),
+                    title: Text(l10n.calculoFactura),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () =>
+                        context.push('/servicios/${widget.servicioId}/factura'),
+                  ),
+                  const Divider(height: 1),
+                  ListTile(
+                    leading: const Icon(Icons.share_outlined),
+                    title: Text(l10n.compartirProtesta),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => context.push(
+                      '/servicios/${widget.servicioId}/compartir',
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
         ],
       ),
     );

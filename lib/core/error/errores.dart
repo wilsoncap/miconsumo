@@ -10,3 +10,15 @@ class UnidadBloqueadaException implements Exception {
 class ServicioNoEncontradoException implements Exception {
   const ServicioNoEncontradoException();
 }
+
+class ConceptoNoEncontradoException implements Exception {
+  const ConceptoNoEncontradoException();
+}
+
+class ConceptoBaseInvalidoException implements Exception {
+  const ConceptoBaseInvalidoException();
+}
+
+class ValorConceptoInvalidoException implements Exception {
+  const ValorConceptoInvalidoException();
+}
