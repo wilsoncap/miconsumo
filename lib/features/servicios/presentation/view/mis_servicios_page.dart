@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -21,7 +21,28 @@ class MisServiciosPage extends ConsumerWidget {
     final hayDatos = servicios != null && servicios.isNotEmpty;
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.misServicios)),
+      appBar: AppBar(
+        title: Text(l10n.misServicios),
+        actions: [
+          PopupMenuButton<String>(
+            tooltip: l10n.masAcciones,
+            onSelected: (accion) {
+              if (accion == 'demo') {
+                _cargarDatosDemo(context, ref);
+              }
+            },
+            itemBuilder: (context) => [
+              PopupMenuItem(
+                value: 'demo',
+                child: _MenuItem(
+                  icono: Icons.auto_awesome_outlined,
+                  texto: l10n.cargarDatosEjemplo,
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
       body: serviciosAsync.when(
         loading: () => const EstadoCargando(),
         error: (error, stackTrace) =>
@@ -52,19 +73,11 @@ class MisServiciosPage extends ConsumerWidget {
   }
 }
 
-class _EstadoVacioServicios extends ConsumerStatefulWidget {
+class _EstadoVacioServicios extends ConsumerWidget {
   const _EstadoVacioServicios();
 
   @override
-  ConsumerState<_EstadoVacioServicios> createState() =>
-      _EstadoVacioServiciosState();
-}
-
-class _EstadoVacioServiciosState extends ConsumerState<_EstadoVacioServicios> {
-  bool _cargando = false;
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     return EstadoVacio(
       icono: Icons.home_outlined,
@@ -73,44 +86,39 @@ class _EstadoVacioServiciosState extends ConsumerState<_EstadoVacioServicios> {
       accionTexto: l10n.registrarElPrimero,
       onAccion: () => context.push('/servicios/nuevo'),
       accionSecundariaTexto: l10n.cargarDatosEjemplo,
-      onAccionSecundaria: _cargando ? null : _cargarDemo,
+      onAccionSecundaria: () => _cargarDatosDemo(context, ref),
     );
   }
+}
 
-  Future<void> _cargarDemo() async {
-    final l10n = AppLocalizations.of(context);
-    final messenger = ScaffoldMessenger.of(context);
-    final confirmar = await showDialog<bool>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        icon: const Icon(Icons.auto_awesome_outlined),
-        title: Text(l10n.datosEjemploConfirmacionTitulo),
-        content: Text(l10n.datosEjemploConfirmacionMensaje),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: Text(l10n.cancelar),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: Text(l10n.cargar),
-          ),
-        ],
-      ),
-    );
-    if (confirmar != true || !mounted) return;
+Future<void> _cargarDatosDemo(BuildContext context, WidgetRef ref) async {
+  final l10n = AppLocalizations.of(context);
+  final confirmar = await showDialog<bool>(
+    context: context,
+    builder: (dialogContext) => AlertDialog(
+      icon: const Icon(Icons.auto_awesome_outlined),
+      title: Text(l10n.datosEjemploConfirmacionTitulo),
+      content: Text(l10n.datosEjemploConfirmacionMensaje),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(dialogContext).pop(false),
+          child: Text(l10n.cancelar),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.of(dialogContext).pop(true),
+          child: Text(l10n.cargar),
+        ),
+      ],
+    ),
+  );
+  if (confirmar != true || !context.mounted) return;
 
-    setState(() => _cargando = true);
-    try {
-      await ref.read(demoSeederProvider).cargar();
-      messenger.showSnackBar(
-        SnackBar(content: Text(l10n.datosEjemploGuardados)),
-      );
-    } catch (_) {
-      messenger.showSnackBar(SnackBar(content: Text(l10n.datosEjemploError)));
-    } finally {
-      if (mounted) setState(() => _cargando = false);
-    }
+  final messenger = ScaffoldMessenger.of(context);
+  try {
+    await ref.read(demoSeederProvider).cargar();
+    messenger.showSnackBar(SnackBar(content: Text(l10n.datosEjemploGuardados)));
+  } catch (_) {
+    messenger.showSnackBar(SnackBar(content: Text(l10n.datosEjemploError)));
   }
 }
 
@@ -130,7 +138,7 @@ class _FilaServicio extends ConsumerWidget {
       child: InkWell(
         onTap: () => context.push('/servicios/${servicio.id}/editar'),
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 12, 8, 12),
+          padding: const EdgeInsets.fromLTRB(16, 12, 4, 12),
           child: Row(
             children: [
               Container(
@@ -205,11 +213,69 @@ class _FilaServicio extends ConsumerWidget {
                   ),
                 ),
               ),
+              PopupMenuButton<String>(
+                tooltip: l10n.masAcciones,
+                onSelected: (accion) => _abrirAccion(context, accion),
+                itemBuilder: (context) => [
+                  PopupMenuItem(
+                    value: 'editar',
+                    child: _MenuItem(
+                      icono: Icons.edit_outlined,
+                      texto: l10n.editarServicio,
+                    ),
+                  ),
+                  PopupMenuItem(
+                    value: 'mediciones',
+                    child: _MenuItem(
+                      icono: Icons.speed,
+                      texto: l10n.mediciones,
+                    ),
+                  ),
+                  PopupMenuItem(
+                    value: 'consumo',
+                    child: _MenuItem(
+                      icono: Icons.bar_chart,
+                      texto: l10n.consumo,
+                    ),
+                  ),
+                  PopupMenuItem(
+                    value: 'facturacion',
+                    child: _MenuItem(
+                      icono: Icons.receipt_long_outlined,
+                      texto: l10n.facturacion,
+                    ),
+                  ),
+                  const PopupMenuDivider(),
+                  PopupMenuItem(
+                    value: 'compartir',
+                    child: _MenuItem(
+                      icono: Icons.share_outlined,
+                      texto: l10n.compartirProtesta,
+                    ),
+                  ),
+                ],
+              ),
             ],
           ),
         ),
       ),
     );
+  }
+
+  void _abrirAccion(BuildContext context, String accion) {
+    final id = servicio.id;
+    switch (accion) {
+      case 'editar':
+        context.push('/servicios/$id/editar');
+      case 'mediciones':
+        context.push('/servicios/$id/mediciones');
+      case 'consumo':
+        context.push('/servicios/$id/consumo');
+      case 'facturacion':
+        context.push('/servicios/$id/factura');
+      case 'compartir':
+        context.push('/servicios/$id/compartir');
+    }
   }
 
   Future<void> _cambiarEstado(BuildContext context, WidgetRef ref) async {
@@ -222,5 +288,23 @@ class _FilaServicio extends ConsumerWidget {
     } catch (_) {
       messenger.showSnackBar(SnackBar(content: Text(l10n.errorCarga)));
     }
+  }
+}
+
+class _MenuItem extends StatelessWidget {
+  const _MenuItem({required this.icono, required this.texto});
+
+  final IconData icono;
+  final String texto;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Icon(icono, size: 20),
+        const SizedBox(width: 12),
+        Expanded(child: Text(texto, overflow: TextOverflow.ellipsis)),
+      ],
+    );
   }
 }

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:miconsumo/app/di/providers.dart';
@@ -53,6 +53,13 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Editar servicio'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byType(AppBar),
+        matching: find.byIcon(Icons.receipt_long_outlined),
+      ),
+      findsOneWidget,
+    );
     await tester.drag(find.byType(ListView), const Offset(0, -600));
     await tester.pumpAndSettle();
 

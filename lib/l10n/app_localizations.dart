@@ -1246,6 +1246,12 @@ abstract class AppLocalizations {
   /// **'No pudimos cargar los datos de ejemplo.'**
   String get datosEjemploError;
 
+  /// No description provided for @masAcciones.
+  ///
+  /// In es, this message translates to:
+  /// **'Más acciones'**
+  String get masAcciones;
+
   /// No description provided for @modulosFacturacion.
   ///
   /// In es, this message translates to:

@@ -23,7 +23,10 @@ Implementado:
 - Cálculo de factura con conceptos fijos, por consumo y porcentaje; cierre de
   período congelado y comparación contra el valor facturado.
 - Compartir como protesta con la hoja nativa de Android, sin subir nada.
-- Datos de ejemplo opcionales desde el estado vacío de Mis servicios.
+- Menú de acciones por servicio: editar, mediciones, consumo, facturación y
+  compartir.
+- Datos de ejemplo opcionales desde el estado vacío o desde el menú superior de
+  Mis servicios, sin borrar datos existentes.
 - Estados de carga, vacío, error y avisos.
 - Tema Material 3 claro y oscuro, textos en español de Colombia (`es_CO`).
 

@@ -655,6 +655,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get datosEjemploError => 'No pudimos cargar los datos de ejemplo.';
 
   @override
+  String get masAcciones => 'Más acciones';
+
+  @override
   String get modulosFacturacion => 'Facturación';
 
   @override

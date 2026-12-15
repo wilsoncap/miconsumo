@@ -192,6 +192,7 @@
   "cargar": "Cargar",
   "datosEjemploGuardados": "Datos de ejemplo cargados.",
   "datosEjemploError": "No pudimos cargar los datos de ejemplo.",
+  "masAcciones": "Más acciones",
   "modulosFacturacion": "Facturación",
   "consumoUnDia": "{valor} {unidad}",
   "consumoVariosDias": "{dias} días · {valor} {unidad}",

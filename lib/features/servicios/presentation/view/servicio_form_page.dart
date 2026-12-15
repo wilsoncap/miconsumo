@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -26,13 +26,19 @@ class ServicioFormPage extends ConsumerWidget {
       appBar: AppBar(
         title: Text(esNuevo ? l10n.nuevoServicio : l10n.editarServicio),
         actions: [
-          if (!esNuevo)
+          if (!esNuevo) ...[
             IconButton(
               tooltip: l10n.verMediciones,
               onPressed: () =>
                   context.push('/servicios/$servicioId/mediciones'),
               icon: const Icon(Icons.speed),
             ),
+            IconButton(
+              tooltip: l10n.facturacion,
+              onPressed: () => context.push('/servicios/$servicioId/factura'),
+              icon: const Icon(Icons.receipt_long_outlined),
+            ),
+          ],
         ],
       ),
       body: formularioAsync.when(
